@@ -10,13 +10,17 @@ GRADES = ["6th grade", "7th grade", "8th grade", "9th grade", "10th grade",
           "11th grade", "12th grade", "College"]  
 DAILY_CAP = 20          
 POINT_VALUE = 0.01      
+api_key, key_problem = None, ""
 try:
     api_key = st.secrets["GEMINI_API_KEY"]        
-except Exception:
+except Exception as e:
+    key_problem = str(e)
     api_key = os.environ.get("GEMINI_API_KEY")    
+if not api_key:
+    st.error("The API key wasn't found. Check the Secrets box in the app settings.")
+    st.caption(f"Detail: {key_problem}")
+    st.stop()
 client = genai.Client(api_key=api_key)
-
-st.set_page_config(page_title="Study & Give", page_icon="📚")
 
 st.markdown("""
 <style>
